@@ -1,7 +1,7 @@
 # Run both solvers and print the plans.
 
 from csp import COOK_CAP, variables
-from solve import backtracking, greedy_first_fit
+from solve import backtracking, greedy_first_fit,  backtracking_mrv, backtracking_mrv_fc
 
 # TODO: write a show(title, plan) function that:
 #   - prints "no plan found" if plan is None or empty
@@ -39,3 +39,5 @@ if __name__ == "__main__":
     # Baseline first, then the search, compare side by side.
     show("Greedy first-fit (baseline)", greedy_first_fit())
     show("Backtracking", backtracking())
+    show("Backtracking + MRV", backtracking_mrv())
+    show("Backtracking + MRV + FC", backtracking_mrv_fc())
