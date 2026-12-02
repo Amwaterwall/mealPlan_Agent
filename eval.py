@@ -35,7 +35,51 @@ def show(title, plan):
 
     print(f"  total cook time: {total} min  (cap {COOK_CAP})")
 
+def ask_recipes():
+    """Let the user type their own recipes or keep the defaults.
+
+    Returns a DataFrame of custom recipes, or None if the user
+    wants the built-in list.
+    """
+    # Ask once at the start
+    answer = input("Enter your own recipes? (y/n): ").strip().lower()
+    if answer != "y":
+        print("Using default recipes.")
+        return None                     # caller will keep the original domain
+
+    print("Enter recipes one per line: name,minutes,tag1,tag2,...")
+    print("Empty line to finish.")
+    rows = []
+    while True:
+        line = input().strip()
+        if not line:
+            break                       # blank line ends the input
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) < 3:
+            print("Need at least name,minutes,tag")
+            continue                    # skip bad lines and keep going
+        name, minutes, *tags = parts
+        rows.append({
+            "name": name,
+            "minutes": int(minutes),
+            "tags": set(tags),          # tags stored as a set, same as the defaults
+        })
+    if not rows:
+        print("No recipes entered, using defaults.")
+        return None
+    import pandas as pd
+    return pd.DataFrame(rows)           # same shape the rest of the code expects
+
 if __name__ == "__main__":
+    # Ask the user before we start solving
+    custom = ask_recipes()
+    if custom is not None:
+        import csp
+        # Replace the domain function so every solver sees the new list
+        csp.domain = lambda: custom
+        import solve
+        solve.domain = csp.domain           # rebind in the solver module too
+    
     # Baseline first, then the search, compare side by side.
     show("Greedy first-fit (baseline)", greedy_first_fit())
     show("Backtracking", backtracking())
