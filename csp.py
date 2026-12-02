@@ -30,15 +30,16 @@ def empty_assignment():
 
 
 def no_repeat_ok(assignment, day, name):
-    # No recipe appears more than once in any three consecutive days.
-    # TODO: look at the two days before `day` (and today) and return False
-    # if `name` is already used in that window.
+
     day_idx = DAYS.index(day)
-    window_days = DAYS[max(0, day_idx - 2): day_idx + 1]
-    if len(assignment) > 0:
-        window_assignments = assignment[assignment["day"].isin(window_days)]
-        if name in window_assignments["name"].values:
-            return False
+
+    for _, row in assignment.iterrows():
+        assigned_idx = DAYS.index(row["day"])
+
+        if abs(assigned_idx - day_idx) <= 2:
+            if row["name"] == name:
+                return False
+
     return True
 
 
