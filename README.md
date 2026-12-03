@@ -26,6 +26,12 @@ The greedy algorithm serves as a baseline for comparison. It moves through the w
 ### Backtracking
 Explores all possible meal assignments.
 
+### Minimum Remaining Values (MRV)
+MRV picks the meal slot with the fewest remaining recipes first, avoiding dead ends.
+
+### Forward checking
+Forward checking removes a chosen recipe from the next two days as soon as it is placed.
+
 ## Evaluation Plan
 |**Evaluation metric**|**Success criteria**|
 |:--------------------|:-------------------|
@@ -43,8 +49,13 @@ Explores all possible meal assignments.
 Need Python 3.10 or later.
 Navigate into the project: cd mealPlan_Agent
 
+### Windows Users
 pip install pandas
 python .\eval.py
+
+### MacOS Users (Python virtual environment)
+python3 -m venv .venv
+source .venv/bin/activate
 
 ## Troubleshooting
 ### pip command not recognized (Windows)
