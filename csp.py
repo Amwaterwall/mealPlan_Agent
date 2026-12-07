@@ -30,16 +30,14 @@ def empty_assignment():
 
 
 def no_repeat_ok(assignment, day, name):
-
     day_idx = DAYS.index(day)
-
+    
     for _, row in assignment.iterrows():
         assigned_idx = DAYS.index(row["day"])
 
         if abs(assigned_idx - day_idx) <= 2:
             if row["name"] == name:
                 return False
-
     return True
 
 
