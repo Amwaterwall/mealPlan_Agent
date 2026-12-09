@@ -53,7 +53,7 @@ Navigate into the project: cd mealPlan_Agent
 pip install pandas
 python .\eval.py
 
-### MacOS Users (Python virtual environment)
+### Creating a Python virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
@@ -73,11 +73,20 @@ If the command still does not work, make sure Python is installed and accessible
 git clone https://github.com/Amwaterwall/mealPlan_Agent.git
 
 ## Example Output
+Greedy and Plain Backtracking
+<img width="500" height="320" alt="image" src="https://github.com/user-attachments/assets/ffdb5f04-44f9-4529-9685-7f8f37ba2e2a" />
+
+Backtracking + MRV & Backtracking + MRV + FC
+<img width="533" height="475" alt="image" src="https://github.com/user-attachments/assets/1295e460-b87b-4797-a592-4d77a40aa581" />
+
 
 ## Future Improvements
+### Recipe Order Randomization
+Randomize the recipe list before solving to reduce ordering bias, increase meal plan variety, and explore different valid solutions across multiple runs.
 
 ## Files
 recipes.py — the recipe list (name, cook time, tags) as a pandas DataFrame.
 csp.py — variables, domain, and the three constraints.
 solve.py — greedy first-fit (baseline) and just plain backtracking for now.
 eval.py — runs both solvers and prints the plans.
+benchmark_solvers.py — performance benchmarking for constraint solvers
