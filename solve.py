@@ -1,11 +1,25 @@
 
 # Solvers: greedy first-fit (baseline) and plain backtracking.
 
-
+import time
 from csp import add, domain, empty_assignment, is_consistent, variables
 
+def create_stats():
+    """
+    Initialize performance counters for a solver.
+    """
+    return {
+        "consistency_checks": 0,
+        "backtracks": 0,
+        "execution_time": 0.0,
+        "success": False
+    }
 
-def greedy_first_fit():
+def greedy_first_fit(stats=None):
+    if stats is None:
+        stats = create_stats()
+
+    start_time = time.perf_counter()
     """Baseline. Walk the week in order. Assign the first legal recipe.
     Return None if a slot has no legal recipe left."""
     assignment = empty_assignment()
@@ -17,6 +31,7 @@ def greedy_first_fit():
         assigned = False
 
         for _, recipe in domain().iterrows():
+            stats["consistency_checks"] += 1
             if is_consistent(assignment, day, meal, recipe):
                 assignment = add(assignment, day, meal, recipe)
                 assigned = True
@@ -24,10 +39,14 @@ def greedy_first_fit():
         
         if not assigned:
             return None
+    stats["execution_time"] = time.perf_counter() - start_time
+    stats["success"] = assignment is not None
     return assignment
 
 
-def backtracking():
+def backtracking(stats=None):
+    if stats is None:
+        stats = create_stats()
     """Plain backtracking. Variables in order, values in domain order."""
     
     all_variables = variables()
@@ -49,6 +68,7 @@ def backtracking():
             if not already_assigned:
                 break
         for _, recipe in recipes.iterrows():
+            stats["consistency_checks"] += 1
             if is_consistent(assignment, day, meal, recipe):
                 new_assignment = add(
                     assignment, day, meal, recipe
@@ -57,10 +77,13 @@ def backtracking():
 
                 if result is not None:
                     return result
+                stats["backtracks"] += 1
         return None
     return search(empty_assignment())
 
-def backtracking_mrv():
+def backtracking_mrv(stats=None):
+    if stats is None:
+        stats = create_stats()
 
     all_variables = variables()
     recipes = domain()
@@ -71,6 +94,7 @@ def backtracking_mrv():
         legal = []
 
         for _, recipe in recipes.iterrows():
+            stats["consistency_checks"] += 1
             if is_consistent(assignment, day, meal, recipe):
                 legal.append(recipe)
 
@@ -124,12 +148,15 @@ def backtracking_mrv():
 
             if result is not None:
                 return result
+            stats["backtracks"] += 1
 
         return None
 
     return search(empty_assignment())
 
-def backtracking_mrv_fc():
+def backtracking_mrv_fc(stats=None):
+    if stats is None:
+        stats = create_stats()
 
     all_variables = variables()
     recipes = domain()
@@ -153,6 +180,7 @@ def backtracking_mrv_fc():
             legal_recipes = []
 
             for _, recipe in recipes.iterrows():
+                stats["consistency_checks"] += 1
                 if is_consistent(
                     assignment, day, meal, recipe
                 ):
@@ -192,6 +220,8 @@ def backtracking_mrv_fc():
 
             # If any domain is empty, backtrack immediately.
             if new_domains is None:
+                # Forward checking detected an impossible branch.
+                stats["backtracks"] += 1
                 continue
 
             result = search(
