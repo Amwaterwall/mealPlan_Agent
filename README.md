@@ -46,16 +46,20 @@ Forward checking removes a chosen recipe from the next two days as soon as it is
 - **Recipe preparation accuracy:** Actual cooking times may exceed listed preparation times due to additional preparation, cooking mistakes, or differences in equipment.
 
 ## How to Run the Project
-Need Python 3.10 or later.
-Navigate into the project: cd mealPlan_Agent
+Need Python 3.10 or later.<br>
+Navigate into the project: cd mealPlan_Agent<br>
 
-### Windows Users
-pip install pandas
+### Create a Python virtual environment
+python -m venv .venv; if ($?) { .\.venv\Scripts\Activate.ps1 }<br>
+
+### Install the pandas library
+pip install pandas<br>
+
+### Run the solver
 python .\eval.py
 
-### Creating a Python virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
+### Run the benchmark performance comparison
+python .\benchmark_solvers.py
 
 ## Troubleshooting
 ### pip command not recognized (Windows)
